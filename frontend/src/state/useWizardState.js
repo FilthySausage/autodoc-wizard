@@ -7,17 +7,22 @@ window.useWizardState = () => {
   const [scenario, setScenario] = useState(null);
   const [toast, setToast] = useState(null);
   const [resolved, setResolved] = useState(false);
+  const [datasetKey, setDatasetKey] = useState("wealth");
+  const [loading, setLoading] = useState(false);
 
   const generateDocs = () => {
-    // Simulate work
+    setLoading(true);
+    const data = window.MockDataSets?.[datasetKey] || window.MockData;
     setTimeout(() => {
-      setDocs(window.MockData.docsMarkdown);
-      setToast({ type: 'success', msg: 'Docs generated for repo' });
-    }, 400);
+      setDocs(data.docsMarkdown);
+      setToast({ type: 'success', msg: `Docs generated for ${data.repoMeta.name}` });
+      setLoading(false);
+    }, 450);
   };
 
-  const simulateDrift = () => {
-    const s = window.MockData.driftScenarios[0];
+  const simulateDrift = (idx = 0) => {
+    const data = window.MockDataSets?.[datasetKey] || window.MockData;
+    const s = data.driftScenarios[Math.max(0, Math.min(idx, data.driftScenarios.length-1))];
     setScenario(s);
     setAlert({
       title: s.alert,
@@ -39,5 +44,7 @@ window.useWizardState = () => {
     alert, simulateDrift,
     scenario, resolved, markResolved,
     toast, setToast,
+    datasetKey, setDatasetKey,
+    loading,
   };
 };

@@ -1,4 +1,23 @@
+/* Default to light theme */
 :root {
+  --bg: #f7f8fc;
+  --elev1: #ffffff;
+  --border: #e3e6ef;
+  --text: #0f1221;
+  --muted: #5b628a;
+  --primary: #5b8cff;
+  --primary-2: #7b6cff;
+  --link: #2b6fff;
+  --code-bg: #f3f5fb;
+  --toast-bg: #ffffff;
+  --toast-border: #d6daf0;
+  --alert-bg: #ffe9e9;
+  --alert-border: #ffb3b3;
+  --pill-bg: #f3f5fb;
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] {
   --bg: #0f1221;
   --elev1: #141832;
   --border: #242a52;
@@ -6,4 +25,31 @@
   --muted: #9aa3d4;
   --primary: #7b6cff;
   --primary-2: #5b8cff;
+  --link: #8ab4ff;
+  --code-bg: #0b0e1f;
+  --toast-bg: #141832;
+  --toast-border: #2c3370;
+  --alert-bg: rgba(255, 123, 123, 0.12);
+  --alert-border: #ff7b7b;
+  --pill-bg: #0b0e1f;
+}
+
+/* Respect system preference if no data-theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f1221;
+    --elev1: #141832;
+    --border: #242a52;
+    --text: #e6e8f2;
+    --muted: #9aa3d4;
+    --primary: #7b6cff;
+    --primary-2: #5b8cff;
+    --link: #8ab4ff;
+    --code-bg: #0b0e1f;
+    --toast-bg: #141832;
+    --toast-border: #2c3370;
+    --alert-bg: rgba(255, 123, 123, 0.12);
+    --alert-border: #ff7b7b;
+    --pill-bg: #0b0e1f;
+  }
 }
