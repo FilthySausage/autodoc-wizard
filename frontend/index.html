@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoDoc Wizard – Prototype</title>
+    <link rel="icon" href="./src/assets/logo.svg">
+    <link rel="stylesheet" href="./styles/globals.css">
+    <link rel="stylesheet" href="./styles/theme.css">
+    <!-- React and Babel (no-build prototype) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Order matters: mocks -> utils -> state -> components -> app/index -->
+    <script type="text/babel" data-type="module" src="./src/mock/mockData.js"></script>
+    <script type="text/babel" data-type="module" src="./src/utils/formatters.js"></script>
+    <script type="text/babel" data-type="module" src="./src/state/useWizardState.js"></script>
+
+    <script type="text/babel" data-type="module" src="./src/components/Toast.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/Header.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/RepoForm.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/Tabs.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/ComplianceBadge.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/EndpointCard.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/DocsPanel.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/CompliancePanel.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/DriftPanel.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/components/MetricsBar.jsx"></script>
+
+    <script type="text/babel" data-type="module" src="./src/App.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/index.jsx"></script>
+  </body>
+</html>
