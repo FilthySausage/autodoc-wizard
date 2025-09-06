@@ -1,0 +1,18 @@
+# Node / frontend caches
+node_modules/
+/.parcel-cache/
+/.cache/
+/dist/
+/build/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+# IDE
+.vscode/
+.idea/
+# Coverage
+coverage/
+# Misc
+*.tmp
