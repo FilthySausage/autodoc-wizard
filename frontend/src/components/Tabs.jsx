@@ -1,6 +1,7 @@
 window.Tabs = function Tabs({ active, setActive }) {
   const tabs = [
     { id: 'docs', label: 'Docs' },
+    { id: 'qa', label: 'Q&A' },
     { id: 'compliance', label: 'Compliance' },
     { id: 'drift', label: 'Drift Monitor' },
     { id: 'metrics', label: 'Metrics' },

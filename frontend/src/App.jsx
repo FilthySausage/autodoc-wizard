@@ -19,6 +19,15 @@ window.App = function App() {
           <window.DocsPanel docs={docs} endpoints={window.MockData.endpoints} alert={alert} loading={loading} datasetKey={datasetKey} />
         </div>
       )}
+      {activeTab === 'qa' && (
+        <div className="fade-in">
+          <div className="container">
+            <div className="card">
+              <window.QAPanel mockData={(window.MockDataSets && window.MockDataSets[datasetKey]) || window.MockData} />
+            </div>
+          </div>
+        </div>
+      )}
       {activeTab === 'compliance' && (
         <div className="fade-in"><window.CompliancePanel datasetKey={datasetKey} /></div>
       )}
